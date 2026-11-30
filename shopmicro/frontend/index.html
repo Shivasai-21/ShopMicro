@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopMicro</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;color:#222}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .card{border:1px solid #ddd;border-radius:10px;padding:14px}
+  button{padding:8px 14px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+  input{width:50px;padding:6px}
+  table{border-collapse:collapse;width:100%}
+  td,th{border-bottom:1px solid #eee;padding:6px;text-align:left}
+</style>
+</head>
+<body>
+<h1>ShopMicro</h1>
+<h2>Products</h2>
+<div id="products" class="grid"></div>
+<h2>Orders</h2>
+<table><thead><tr><th>ID</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table>
+<script>
+async function load() {
+  const products = await (await fetch('/api/products')).json();
+  document.getElementById('products').innerHTML = products.map(p => `
+    <div class="card"><h3>${p.name}</h3><p>${p.description}</p>
+    <p><b>$${p.price}</b></p>
+    Qty <input id="q${p.id}" type="number" value="1" min="1">
+    <button onclick="buy(${p.id})">Buy</button></div>`).join('');
+  const orders = await (await fetch('/api/orders')).json();
+  document.getElementById('orders').innerHTML = orders.map(o =>
+    `<tr><td>${o.id}</td><td>${o.productName}</td><td>${o.quantity}</td><td>$${o.total}</td><td>${o.status}</td></tr>`).join('');
+}
+async function buy(id) {
+  const quantity = parseInt(document.getElementById('q' + id).value);
+  const r = await fetch('/api/orders', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({productId:id, quantity})});
+  if (!r.ok) alert('Order failed');
+  load();
+}
+load();
+</script>
+</body>
+</html>

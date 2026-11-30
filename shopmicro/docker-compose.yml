@@ -13,7 +13,7 @@ services:
       retries: 20
 
   product-service:
-    build: ./product-service
+    image: product-image:v1.1
     environment:
       DB_URL: jdbc:mysql://mysql:3306/productdb
       DB_USER: root
@@ -22,7 +22,7 @@ services:
       mysql: { condition: service_healthy }
 
   order-service:
-    build: ./order-service
+    image: order-image:v1.1
     environment:
       DB_URL: jdbc:mysql://mysql:3306/orderdb
       DB_USER: root
@@ -33,7 +33,7 @@ services:
       product-service: { condition: service_started }
 
   frontend:
-    build: ./frontend
+    image: frontend-image:v1.1
     ports:
       - "8080:80"
     depends_on:

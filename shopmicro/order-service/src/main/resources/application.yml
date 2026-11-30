@@ -1,18 +1,23 @@
 server:
   port: 8082
+
 spring:
   application:
     name: order-service
+
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/orderdb}
+    url: ${DB_URL:jdbc:mysql://mysql:3306/shopmicro}
     username: ${DB_USER:root}
-    password: ${DB_PASSWORD:root}
+    password: ${DB_PASSWORD:root123}
+
   jpa:
     hibernate:
       ddl-auto: update
+
 product:
   service:
-    url: ${PRODUCT_SERVICE_URL:http://localhost:8081}
+    url: ${PRODUCT_SERVICE_URL:http://product-service:8081}
+
 management:
   endpoints:
     web:
